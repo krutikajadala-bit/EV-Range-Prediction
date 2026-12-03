@@ -71,22 +71,50 @@ The model's error is about 87% lower than the baseline, and the model is typical
 ```
 ├── EV_Range_prediction.ipynb   # Full notebook: analysis, training, evaluation
 ├── EV_cars.csv                 # Dataset
+├── app.py                      # Streamlit app for predicting range
 ├── model/                      # Saved model files (.pkl)
 ├── images/                     # Plots used in this README
 ├── requirements.txt            # Python dependencies
 └── README.md
 ```
-
+ 
 ## 10. How to Run
 ```bash
 git clone <your-repo-url>
 cd <repo-folder>
 pip install -r requirements.txt
+```
+ 
+**Run the notebook:**
+```bash
 jupyter notebook EV_Range_prediction.ipynb
 ```
-
+ 
+**Run the app:**
+```bash
+streamlit run app.py
+```
+Then open the link shown in the terminal (usually `http://localhost:8501`).
+ 
 ## 11. Interface
-A Streamlit app for entering a car's specifications and getting a predicted range is coming soon.
+The trained model is wrapped in a simple web app built with [Streamlit](https://streamlit.io) (`app.py`). You enter a car's specifications and the app returns the predicted range in km.
+ 
+**The app has three tabs:**
+- **Predict:** one input box for each of the five features, limited to the range seen in the training data, and a button that shows the estimated range.
+- **Model details:** the algorithm, test and cross-validation R² scores, the coefficient of each feature, and the allowed input ranges.
+- **About:** a short project summary, limitations, and a link to this repository.
+ 
+**How it connects to the notebook:** at the end of the notebook, the trained model and the feature information (names, minimum and maximum values) are saved with `joblib`:
+ 
+```python
+joblib.dump(model, 'ev_range_model.pkl')
+joblib.dump({'features': features, 'min': df[features].min(), 'max': df[features].max()}, 'ev_range_info.pkl')
+```
+ 
+`app.py` loads these two files from the `model/` folder, builds the input boxes from the saved feature list, and passes the entered values to the model.
+
 
 ---
 **Project Domain:** Electric Vehicles (EV) | **Algorithm:** Linear Regression
+
+**Team:** [Krutika Jadala](https://github.com/krutikajadala-bit), [Yug Mistry](https://github.com/yugmistry09)
