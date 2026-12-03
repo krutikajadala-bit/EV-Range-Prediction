@@ -83,4 +83,12 @@ with tab3:
     st.link_button("View on GitHub", "https://github.com/krutikajadala-bit/EV-Range-Prediction")
 
     st.subheader("Team")
-    st.write("Add your team members' names here.")
+    col1, col2, _ = st.columns([1, 1, 2], gap="small")
+
+    with col1:
+        st.write("Krutika Jadala")
+        st.write("Yug Mistry")
+
+    with col2:
+        st.write("Chinmay Patel")
+        st.write("Yashraj Rajpurohit")
