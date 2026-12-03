@@ -2,6 +2,10 @@
 
 Predicts the driving range (km) of an electric vehicle from its specifications, using a Linear Regression model.
 
+Take our model for a spin [here](https://ev-range-prediction-yugg.streamlit.app) or if you want to run locally there are instructions below.
+
+Enjoy reading the README and do take a look at the codes! ✌️
+
 ## 1. Problem Statement
 One of the major concerns of electric vehicle users is **range anxiety**, the fear that the battery will run out before reaching the destination or a charging station. This project estimates an EV's range from its specifications, so users can make better travel and charging decisions.
 
