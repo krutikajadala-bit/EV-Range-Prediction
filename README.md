@@ -121,4 +121,4 @@ joblib.dump({'features': features, 'min': df[features].min(), 'max': df[features
 ---
 **Project Domain:** Electric Vehicles (EV) | **Algorithm:** Linear Regression
 
-**Team:** [Krutika Jadala](https://github.com/krutikajadala-bit), [Yug Mistry](https://github.com/yugmistry09), [Chinmay Patel](https://github.com/shivpatel16407), [Yashraj Rajpurohit]()
+**Team:** [Krutika Jadala](https://github.com/krutikajadala-bit), [Yug Mistry](https://github.com/yugmistry09), [Chinmay Patel](https://github.com/shivpatel16407), [Yashraj Rajpurohit](https://github.com/YRF1501)
